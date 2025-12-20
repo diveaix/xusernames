@@ -258,18 +258,18 @@ function App() {
   };
 
   // Clear all usernames in current tab
-  const handleClearAll = async () => {
-    if (isLocked) return;
+  // Clear all usernames in current tab
+const handleClearAll = async () => {
+  if (isLocked) return;
 
-    try {
-      // Delete each username one by one
-      const currentList = usernames[activeTab];
-      for (const user of currentList) {
-        await fetch(`${API_BASE}/usernames/${user.id}`, {
-          method: 'DELETE'
-        });
-      }
+  try {
+    const response = await fetch(`${API_BASE}/usernames/list/${activeTab}`, {
+      method: 'DELETE'
+    });
 
+    const data = await response.json();
+
+    if (data.success) {
       setUsernames(prev => ({
         ...prev,
         [activeTab]: []
@@ -277,12 +277,14 @@ function App() {
       setStats(prev => ({ ...prev, [activeTab]: 0 }));
       setShowClearConfirm(false);
       addToast(`Cleared all ${activeTab}`, 'success');
-    } catch (error) {
-      console.error('Error clearing all:', error);
-      addToast('Failed to clear all', 'error');
+    } else {
+      addToast(data.error || 'Failed to clear all', 'error');
     }
-  };
-
+  } catch (error) {
+    console.error('Error clearing all:', error);
+    addToast('Failed to clear all', 'error');
+  }
+};
   // Copy username - WITHOUT @ prefix
   const handleCopy = async (user) => {
     try {
