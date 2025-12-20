@@ -15,11 +15,13 @@ import {
   ExternalLink,
   Download,
   Upload,
-  Sparkles
+  Sparkles,
+  Trash
 } from 'lucide-react';
 import './App.css';
 
-const API_BASE = 'https://backend-repos-vpq3.onrender.com/api';
+// Use environment variable for API URL, fallback to localhost for development
+const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
 
 // Toast notification component
 const Toast = ({ message, type, onClose }) => (
@@ -102,7 +104,7 @@ const UsernameCard = ({ user, onDelete, onCopy, isLocked, copiedId }) => {
 function App() {
   const [activeTab, setActiveTab] = useState('following');
   const [usernames, setUsernames] = useState({ following: [], followers: [] });
-  const [isLocked, setIsLocked] = useState(false);
+  const [isLocked, setIsLocked] = useState(true); // DEFAULT TO LOCKED
   const [searchQuery, setSearchQuery] = useState('');
   const [newUsername, setNewUsername] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -111,6 +113,7 @@ function App() {
   const [stats, setStats] = useState({ following: 0, followers: 0 });
   const [bulkInput, setBulkInput] = useState('');
   const [showBulkModal, setShowBulkModal] = useState(false);
+  const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   // Toast helpers
   const addToast = useCallback((message, type = 'info') => {
@@ -178,7 +181,7 @@ function App() {
         }));
         setStats(prev => ({ ...prev, [activeTab]: prev[activeTab] + 1 }));
         setNewUsername('');
-        addToast(`@${data.data.username} added to ${activeTab}`, 'success');
+        addToast(`${data.data.username} added to ${activeTab}`, 'success');
       } else {
         addToast(data.error || 'Failed to add username', 'error');
       }
@@ -254,12 +257,38 @@ function App() {
     }
   };
 
-  // Copy username
+  // Clear all usernames in current tab
+  const handleClearAll = async () => {
+    if (isLocked) return;
+
+    try {
+      // Delete each username one by one
+      const currentList = usernames[activeTab];
+      for (const user of currentList) {
+        await fetch(`${API_BASE}/usernames/${user.id}`, {
+          method: 'DELETE'
+        });
+      }
+
+      setUsernames(prev => ({
+        ...prev,
+        [activeTab]: []
+      }));
+      setStats(prev => ({ ...prev, [activeTab]: 0 }));
+      setShowClearConfirm(false);
+      addToast(`Cleared all ${activeTab}`, 'success');
+    } catch (error) {
+      console.error('Error clearing all:', error);
+      addToast('Failed to clear all', 'error');
+    }
+  };
+
+  // Copy username - WITHOUT @ prefix
   const handleCopy = async (user) => {
     try {
-      await navigator.clipboard.writeText(`@${user.username}`);
+      await navigator.clipboard.writeText(user.username);
       setCopiedId(user.id);
-      addToast(`Copied @${user.username}`, 'success');
+      addToast(`Copied ${user.username}`, 'success');
       setTimeout(() => setCopiedId(null), 2000);
     } catch (error) {
       console.error('Error copying:', error);
@@ -267,12 +296,12 @@ function App() {
     }
   };
 
-  // Copy all usernames
+  // Copy all usernames - WITHOUT @ prefix
   const handleCopyAll = async () => {
     const currentList = filteredUsernames;
     if (currentList.length === 0) return;
 
-    const allUsernames = currentList.map(u => `@${u.username}`).join('\n');
+    const allUsernames = currentList.map(u => u.username).join('\n');
     try {
       await navigator.clipboard.writeText(allUsernames);
       addToast(`Copied ${currentList.length} usernames`, 'success');
@@ -444,7 +473,7 @@ function App() {
             <form onSubmit={handleAddUsername} className="add-form">
               <input
                 type="text"
-                placeholder="Add @username"
+                placeholder="Add username"
                 value={newUsername}
                 onChange={(e) => setNewUsername(e.target.value)}
                 className="add-input"
@@ -507,6 +536,19 @@ function App() {
             >
               <Plus size={16} />
               Bulk Add
+            </motion.button>
+          )}
+
+          {!isLocked && (
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="bulk-btn clear-all-btn"
+              onClick={() => setShowClearConfirm(true)}
+              disabled={usernames[activeTab].length === 0}
+            >
+              <Trash size={16} />
+              Clear All
             </motion.button>
           )}
         </div>
@@ -577,7 +619,7 @@ function App() {
                 </p>
                 <textarea
                   className="bulk-textarea"
-                  placeholder={"@user1, @user2, @user3\nor\nuser1\nuser2\nuser3"}
+                  placeholder={"user1, user2, user3\nor\nuser1\nuser2\nuser3"}
                   value={bulkInput}
                   onChange={(e) => setBulkInput(e.target.value)}
                   rows={8}
@@ -598,6 +640,52 @@ function App() {
                   disabled={!bulkInput.trim()}
                 >
                   Add Usernames
+                </motion.button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Clear All Confirmation Modal */}
+      <AnimatePresence>
+        {showClearConfirm && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="modal-overlay"
+            onClick={() => setShowClearConfirm(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="modal modal-small"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="modal-header">
+                <h2>Clear All {activeTab}?</h2>
+                <button className="modal-close" onClick={() => setShowClearConfirm(false)}>
+                  <X size={20} />
+                </button>
+              </div>
+              <div className="modal-body">
+                <p className="modal-warning">
+                  This will permanently delete all {usernames[activeTab].length} usernames from your {activeTab} list. This action cannot be undone.
+                </p>
+              </div>
+              <div className="modal-footer">
+                <button className="modal-btn cancel" onClick={() => setShowClearConfirm(false)}>
+                  Cancel
+                </button>
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="modal-btn danger"
+                  onClick={handleClearAll}
+                >
+                  Clear All
                 </motion.button>
               </div>
             </motion.div>
