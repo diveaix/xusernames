@@ -21,7 +21,7 @@ import {
 import './App.css';
 
 // Use environment variable for API URL, fallback to localhost for development
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
+const API_BASE = 'https://backend-repos-vpq3.onrender.com/api';
 
 // Toast notification component
 const Toast = ({ message, type, onClose }) => (
