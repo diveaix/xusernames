@@ -384,13 +384,13 @@ function App() {
       <div className="bg-gradient"></div>
       <div className="bg-grid"></div>
       
-      {/* Header */}
+      {/* Header - Classic Mac Title Bar */}
       <header className="header">
         <div className="header-content">
           <div className="logo">
-            <div className="logo-icon">𝕏</div>
+            <div className="logo-icon" title="Close"></div>
             <div className="logo-text">
-              <h1>Username Manager</h1>
+              <h1>X Username Manager</h1>
               <p>Manage your X connections</p>
             </div>
           </div>
