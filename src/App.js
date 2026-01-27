@@ -55,7 +55,7 @@ const UsernameCard = ({ user, onDelete, onCopy, isLocked, copiedId }) => {
       className="username-card"
     >
       <div className="username-info">
-        <span className="username-handle">@{user.username}</span>
+        <span className="username-handle">{user.username}</span>
         {user.display_name && (
           <span className="username-display">{user.display_name}</span>
         )}
@@ -258,33 +258,33 @@ function App() {
   };
 
   // Clear all usernames in current tab
-  // Clear all usernames in current tab
-const handleClearAll = async () => {
-  if (isLocked) return;
+  const handleClearAll = async () => {
+    if (isLocked) return;
 
-  try {
-    const response = await fetch(`${API_BASE}/usernames/list/${activeTab}`, {
-      method: 'DELETE'
-    });
+    try {
+      const response = await fetch(`${API_BASE}/usernames/list/${activeTab}`, {
+        method: 'DELETE'
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (data.success) {
-      setUsernames(prev => ({
-        ...prev,
-        [activeTab]: []
-      }));
-      setStats(prev => ({ ...prev, [activeTab]: 0 }));
-      setShowClearConfirm(false);
-      addToast(`Cleared all ${activeTab}`, 'success');
-    } else {
-      addToast(data.error || 'Failed to clear all', 'error');
+      if (data.success) {
+        setUsernames(prev => ({
+          ...prev,
+          [activeTab]: []
+        }));
+        setStats(prev => ({ ...prev, [activeTab]: 0 }));
+        setShowClearConfirm(false);
+        addToast(`Cleared all ${activeTab}`, 'success');
+      } else {
+        addToast(data.error || 'Failed to clear all', 'error');
+      }
+    } catch (error) {
+      console.error('Error clearing all:', error);
+      addToast('Failed to clear all', 'error');
     }
-  } catch (error) {
-    console.error('Error clearing all:', error);
-    addToast('Failed to clear all', 'error');
-  }
-};
+  };
+
   // Copy username - WITHOUT @ prefix
   const handleCopy = async (user) => {
     try {
