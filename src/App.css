@@ -1,46 +1,35 @@
 /* ============================================
-   X USERNAME MANAGER - STYLES
-   Modern dark theme with cyan accents
+   X USERNAME MANAGER - CLASSIC MAC OS STYLE
+   Inspired by System 7 / Mac OS 9
    ============================================ */
 
 :root {
-  /* Colors */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-tertiary: #1a1a25;
-  --bg-card: #14141f;
-  --bg-hover: #1e1e2d;
-  
-  --accent-primary: #00d4ff;
-  --accent-secondary: #7c3aed;
-  --accent-gradient: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
-  
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.15);
-  
-  --success: #10b981;
-  --error: #ef4444;
-  --warning: #f59e0b;
-  
+  /* Classic Mac OS Colors */
+  --mac-white: #ffffff;
+  --mac-black: #000000;
+  --mac-platinum: #dddddd;
+  --mac-platinum-dark: #bbbbbb;
+  --mac-platinum-light: #eeeeee;
+  --mac-highlight: #ffffff;
+  --mac-shadow: #888888;
+  --mac-shadow-dark: #555555;
+  --mac-window-bg: #dddddd;
+  --mac-desktop: #6699cc;
+  --mac-selection: #000080;
+  --mac-selection-text: #ffffff;
+
+  /* Title bar stripes */
+  --mac-stripe-1: #ffffff;
+  --mac-stripe-2: #bbbbbb;
+
+  /* Classic Mac fonts */
+  --font-chicago: 'VT323', 'Chicago', 'ChicagoFLF', Geneva, Arial, sans-serif;
+  --font-geneva: Geneva, 'Lucida Grande', Arial, sans-serif;
+  --font-monaco: Monaco, 'Courier New', monospace;
+
   /* Spacing */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.15);
-  
-  /* Typography */
-  --font-display: 'Sora', sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --mac-border: 1px;
+  --mac-padding: 8px;
 }
 
 * {
@@ -49,138 +38,198 @@
   box-sizing: border-box;
 }
 
+/* Custom scrollbar - classic Mac style */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mac-platinum);
+  border-left: 1px solid var(--mac-shadow);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg,
+    var(--mac-platinum-light) 0%,
+    var(--mac-platinum) 50%,
+    var(--mac-platinum-dark) 100%
+  );
+  border: 1px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+}
+
+::-webkit-scrollbar-button {
+  background: var(--mac-platinum);
+  border: 1px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  height: 16px;
+}
+
 body {
-  font-family: var(--font-display);
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  font-family: var(--font-chicago);
+  font-size: 16px;
+  background: var(--mac-desktop);
   min-height: 100vh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  padding: 20px;
+  /* Classic Mac desktop pattern */
+  background-image:
+    linear-gradient(45deg, #5588bb 25%, transparent 25%),
+    linear-gradient(-45deg, #5588bb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #5588bb 75%),
+    linear-gradient(-45deg, transparent 75%, #5588bb 75%);
+  background-size: 4px 4px;
+  background-color: #6699cc;
 }
 
 /* ============================================
-   BACKGROUND EFFECTS
+   MAIN WINDOW
    ============================================ */
 
 .app {
-  min-height: 100vh;
-  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--mac-window-bg);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  box-shadow:
+    2px 2px 0 var(--mac-black),
+    inset 1px 1px 0 var(--mac-platinum-light);
 }
 
-.bg-gradient {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 212, 255, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(124, 58, 237, 0.1), transparent);
-  pointer-events: none;
-  z-index: 0;
-}
-
+/* Remove old background effects */
+.bg-gradient,
 .bg-grid {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 50px 50px;
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 /* ============================================
-   HEADER
+   CLASSIC MAC TITLE BAR
    ============================================ */
 
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(10, 10, 15, 0.8);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-color);
+  background: var(--mac-platinum);
+  border-bottom: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  position: relative;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 25px;
+  right: 25px;
+  height: 14px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--mac-stripe-1) 0px,
+    var(--mac-stripe-1) 1px,
+    var(--mac-stripe-2) 1px,
+    var(--mac-stripe-2) 3px,
+    var(--mac-stripe-1) 3px,
+    var(--mac-stripe-1) 4px,
+    var(--mac-stripe-2) 4px,
+    var(--mac-stripe-2) 6px
+  );
 }
 
 .header-content {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 4px 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 8px;
 }
 
+/* Classic Mac close box */
 .logo-icon {
-  width: 48px;
-  height: 48px;
+  width: 13px;
+  height: 13px;
+  background: var(--mac-platinum);
+  border: 1px solid var(--mac-black);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
-  font-weight: 700;
-  background: var(--accent-gradient);
-  border-radius: var(--radius-md);
-  color: var(--bg-primary);
+  font-size: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+.logo-icon::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid var(--mac-shadow);
+}
+
+.logo-text {
+  background: var(--mac-platinum);
+  padding: 2px 12px;
 }
 
 .logo-text h1 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-chicago);
+  font-size: 14px;
+  font-weight: normal;
+  color: var(--mac-black);
+  letter-spacing: 0;
 }
 
 .logo-text p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 2px;
+  display: none;
 }
 
 .header-actions {
   display: flex;
-  gap: 0.75rem;
+  gap: 8px;
 }
 
+/* ============================================
+   CLASSIC MAC BUTTONS
+   ============================================ */
+
 .lock-btn {
+  font-family: var(--font-chicago);
+  font-size: 12px;
+  padding: 4px 12px;
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  border-radius: 4px;
+  color: var(--mac-black);
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  gap: 4px;
+  box-shadow: inset 1px 1px 0 var(--mac-platinum-light);
 }
 
 .lock-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-primary);
+  background: var(--mac-platinum-dark);
+}
+
+.lock-btn:active {
+  border-color: var(--mac-shadow-dark) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow-dark);
+  box-shadow: inset 1px 1px 2px var(--mac-shadow);
 }
 
 .lock-btn.locked {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: var(--error);
+  background: var(--mac-black);
+  color: var(--mac-white);
+  border-color: var(--mac-shadow-dark) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow-dark);
 }
 
-.lock-btn.locked:hover {
-  background: rgba(239, 68, 68, 0.15);
+.lock-btn svg {
+  width: 12px;
+  height: 12px;
 }
 
 /* ============================================
@@ -188,56 +237,64 @@ body {
    ============================================ */
 
 .main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-  position: relative;
-  z-index: 1;
+  padding: 12px;
+  background: var(--mac-window-bg);
 }
 
-/* Stats bar */
+/* ============================================
+   STATS BAR - Classic Mac info bar
+   ============================================ */
+
 .stats-bar {
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: var(--mac-platinum-light);
+  border: 2px solid;
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
 }
 
 .stat {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 1.5rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--mac-white);
+  border: 1px solid var(--mac-black);
   flex: 1;
 }
 
 .stat svg {
-  color: var(--accent-primary);
+  width: 16px;
+  height: 16px;
+  color: var(--mac-black);
 }
 
 .stat-value {
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  color: var(--text-primary);
+  font-family: var(--font-monaco);
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--mac-black);
 }
 
 .stat-label {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  font-family: var(--font-chicago);
+  font-size: 12px;
+  color: var(--mac-black);
 }
 
-/* Tabs */
+/* ============================================
+   TABS - Classic Mac segmented control
+   ============================================ */
+
 .tabs {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.375rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  margin-bottom: 1.5rem;
+  margin-bottom: 12px;
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
+  padding: 2px;
 }
 
 .tab {
@@ -245,47 +302,62 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.875rem 1rem;
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  font-family: var(--font-chicago);
+  font-size: 12px;
+  color: var(--mac-black);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: none;
 }
 
 .tab:hover {
-  color: var(--text-primary);
-  background: var(--bg-hover);
+  background: var(--mac-platinum-dark);
+}
+
+.tab:active {
+  border-color: var(--mac-shadow-dark) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow-dark);
 }
 
 .tab.active {
-  background: var(--accent-gradient);
-  color: var(--bg-primary);
+  background: var(--mac-black);
+  color: var(--mac-white);
+  border-color: var(--mac-shadow-dark) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow-dark);
+}
+
+.tab svg {
+  width: 14px;
+  height: 14px;
 }
 
 .tab-count {
-  padding: 0.125rem 0.5rem;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 100px;
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-monaco);
+  font-size: 11px;
+  padding: 1px 6px;
+  background: var(--mac-white);
+  border: 1px solid var(--mac-shadow);
+  color: var(--mac-black);
 }
 
 .tab.active .tab-count {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--mac-platinum);
+  color: var(--mac-black);
 }
 
-/* Controls */
+/* ============================================
+   CONTROLS
+   ============================================ */
+
 .controls {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
+/* Classic Mac text field */
 .search-container {
   flex: 1;
   position: relative;
@@ -293,91 +365,101 @@ body {
 
 .search-icon {
   position: absolute;
-  left: 1rem;
+  left: 8px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--text-muted);
+  color: var(--mac-shadow);
+  width: 14px;
+  height: 14px;
   pointer-events: none;
 }
 
 .search-input {
   width: 100%;
-  padding: 0.875rem 1rem 0.875rem 2.75rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 0.9rem;
-  font-family: var(--font-display);
-  transition: all 0.2s ease;
+  padding: 6px 8px 6px 28px;
+  font-family: var(--font-geneva);
+  font-size: 12px;
+  background: var(--mac-white);
+  border: 2px solid;
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
+  color: var(--mac-black);
+  outline: none;
 }
 
 .search-input::placeholder {
-  color: var(--text-muted);
+  color: var(--mac-shadow);
 }
 
 .search-input:focus {
-  outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  outline: 2px solid var(--mac-black);
+  outline-offset: 0;
 }
 
 .search-clear {
   position: absolute;
-  right: 0.75rem;
+  right: 4px;
   top: 50%;
   transform: translateY(-50%);
-  background: var(--bg-hover);
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 0.25rem;
-  color: var(--text-muted);
+  width: 16px;
+  height: 16px;
+  background: var(--mac-platinum);
+  border: 1px solid var(--mac-shadow);
+  border-radius: 2px;
+  color: var(--mac-black);
   cursor: pointer;
-  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
-.search-clear:hover {
-  color: var(--text-primary);
-  background: var(--bg-tertiary);
+.search-clear svg {
+  width: 10px;
+  height: 10px;
 }
 
 /* Add form */
 .add-form {
   display: flex;
-  gap: 0.5rem;
+  gap: 4px;
 }
 
 .add-input {
-  width: 200px;
-  padding: 0.875rem 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 0.9rem;
-  font-family: var(--font-mono);
-  transition: all 0.2s ease;
-}
-
-.add-input::placeholder {
-  color: var(--text-muted);
-  font-family: var(--font-display);
+  width: 150px;
+  padding: 6px 8px;
+  font-family: var(--font-monaco);
+  font-size: 12px;
+  background: var(--mac-white);
+  border: 2px solid;
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
+  color: var(--mac-black);
+  outline: none;
 }
 
 .add-input:focus {
-  outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  outline: 2px solid var(--mac-black);
+  outline-offset: 0;
 }
 
 .add-btn {
-  padding: 0.875rem 1rem;
-  background: var(--accent-gradient);
-  border: none;
-  border-radius: var(--radius-md);
-  color: var(--bg-primary);
+  padding: 6px 12px;
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  border-radius: 4px;
+  color: var(--mac-black);
   cursor: pointer;
-  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-btn:hover {
+  background: var(--mac-platinum-dark);
+}
+
+.add-btn:active {
+  border-color: var(--mac-shadow-dark) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow-dark);
 }
 
 .add-btn:disabled {
@@ -385,37 +467,48 @@ body {
   cursor: not-allowed;
 }
 
-.add-btn:not(:disabled):hover {
-  box-shadow: var(--shadow-glow);
+.add-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
-/* Bulk actions */
+/* ============================================
+   BULK ACTIONS - Classic Mac button bar
+   ============================================ */
+
 .bulk-actions {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: var(--mac-platinum-light);
+  border: 2px solid;
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
   flex-wrap: wrap;
 }
 
 .bulk-btn {
+  font-family: var(--font-chicago);
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  border-radius: 4px;
+  color: var(--mac-black);
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  gap: 4px;
+  transition: none;
 }
 
 .bulk-btn:hover:not(:disabled) {
-  background: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-primary);
+  background: var(--mac-platinum-dark);
+}
+
+.bulk-btn:active:not(:disabled) {
+  border-color: var(--mac-shadow-dark) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow-dark);
 }
 
 .bulk-btn:disabled {
@@ -423,238 +516,278 @@ body {
   cursor: not-allowed;
 }
 
+.bulk-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
 .import-btn {
   cursor: pointer;
 }
 
+/* Special button styles */
 .bulk-add-btn {
-  background: rgba(0, 212, 255, 0.1) !important;
-  border-color: rgba(0, 212, 255, 0.3) !important;
-  color: var(--accent-primary) !important;
+  background: var(--mac-platinum) !important;
+  border: 2px solid var(--mac-black) !important;
+  border-radius: 8px !important;
+  box-shadow: 2px 2px 0 var(--mac-shadow) !important;
 }
 
-.bulk-add-btn:hover {
-  background: rgba(0, 212, 255, 0.15) !important;
+.bulk-add-btn:active:not(:disabled) {
+  box-shadow: none !important;
+  transform: translate(1px, 1px);
 }
 
 .clear-all-btn {
-  background: rgba(239, 68, 68, 0.1) !important;
-  border-color: rgba(239, 68, 68, 0.3) !important;
-  color: var(--error) !important;
-}
-
-.clear-all-btn:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.15) !important;
+  background: var(--mac-platinum) !important;
 }
 
 /* ============================================
-   USERNAME LIST
+   USERNAME LIST - Classic Mac list view
    ============================================ */
 
 .username-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  background: var(--mac-white);
+  border: 2px solid;
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
+  min-height: 300px;
+  max-height: 400px;
+  overflow-y: auto;
 }
 
 .username-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1.25rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  transition: all 0.2s ease;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--mac-platinum);
+  background: var(--mac-white);
+  transition: none;
 }
 
 .username-card:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-hover);
+  background: var(--mac-selection);
+  color: var(--mac-selection-text);
+}
+
+.username-card:hover .username-handle,
+.username-card:hover .username-display {
+  color: var(--mac-selection-text);
 }
 
 .username-info {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0;
 }
 
 .username-handle {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--accent-primary);
+  font-family: var(--font-monaco);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--mac-black);
 }
 
 .username-display {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-family: var(--font-geneva);
+  font-size: 10px;
+  color: var(--mac-shadow);
 }
 
 .username-actions {
   display: flex;
-  gap: 0.375rem;
+  gap: 2px;
 }
 
 .action-btn {
+  width: 24px;
+  height: 24px;
+  background: var(--mac-platinum);
+  border: 1px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow) var(--mac-shadow) var(--mac-highlight);
+  color: var(--mac-black);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s ease;
   text-decoration: none;
+  transition: none;
 }
 
 .action-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-primary);
+  background: var(--mac-platinum-dark);
+}
+
+.action-btn:active {
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
+}
+
+.action-btn svg {
+  width: 12px;
+  height: 12px;
 }
 
 .copy-btn.copied {
-  background: rgba(16, 185, 129, 0.1);
-  border-color: rgba(16, 185, 129, 0.3);
-  color: var(--success);
-}
-
-.link-btn:hover {
-  color: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: var(--mac-black);
+  color: var(--mac-white);
 }
 
 .delete-btn:hover {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: var(--error);
+  background: var(--mac-black);
+  color: var(--mac-white);
 }
 
-/* Loading state */
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
 .loading {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4rem 2rem;
-  color: var(--text-muted);
+  padding: 40px;
+  color: var(--mac-black);
+  background: var(--mac-white);
 }
 
 .spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--border-color);
-  border-top-color: var(--accent-primary);
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--mac-platinum);
+  border-top-color: var(--mac-black);
   border-radius: 50%;
   animation: spin 1s linear infinite;
-  margin-bottom: 1rem;
+  margin-bottom: 12px;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-/* Empty state */
+.loading p {
+  font-family: var(--font-chicago);
+  font-size: 12px;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4rem 2rem;
+  padding: 40px;
   text-align: center;
+  background: var(--mac-white);
 }
 
 .empty-icon {
-  width: 80px;
-  height: 80px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-xl);
-  margin-bottom: 1.5rem;
-  color: var(--text-muted);
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow) var(--mac-shadow) var(--mac-highlight);
+  margin-bottom: 12px;
+  color: var(--mac-shadow);
+}
+
+.empty-icon svg {
+  width: 24px;
+  height: 24px;
 }
 
 .empty-state h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-family: var(--font-chicago);
+  font-size: 14px;
+  font-weight: normal;
+  color: var(--mac-black);
+  margin-bottom: 4px;
 }
 
 .empty-state p {
-  font-size: 0.9rem;
-  color: var(--text-muted);
+  font-family: var(--font-geneva);
+  font-size: 11px;
+  color: var(--mac-shadow);
 }
 
 /* ============================================
-   TOAST NOTIFICATIONS
+   TOAST NOTIFICATIONS - Classic Mac alert
    ============================================ */
 
 .toast-container {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  z-index: 1000;
+  gap: 8px;
 }
 
 .toast {
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  box-shadow: 4px 4px 0 var(--mac-black);
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1.25rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  font-size: 0.875rem;
+  gap: 10px;
+  font-family: var(--font-chicago);
+  font-size: 12px;
+  color: var(--mac-black);
   min-width: 250px;
 }
 
-.toast-success {
-  border-color: rgba(16, 185, 129, 0.3);
+.toast svg {
+  width: 24px;
+  height: 24px;
 }
 
 .toast-success svg {
-  color: var(--success);
-}
-
-.toast-error {
-  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--mac-black);
 }
 
 .toast-error svg {
-  color: var(--error);
+  color: var(--mac-black);
 }
 
 .toast-info svg {
-  color: var(--accent-primary);
+  color: var(--mac-black);
 }
 
 .toast-close {
   margin-left: auto;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
+  width: 20px;
+  height: 20px;
+  background: var(--mac-platinum);
+  border: 1px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow) var(--mac-shadow) var(--mac-highlight);
   cursor: pointer;
-  padding: 0.25rem;
-  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mac-black);
 }
 
-.toast-close:hover {
-  color: var(--text-primary);
+.toast-close:active {
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
+}
+
+.toast-close svg {
+  width: 10px;
+  height: 10px;
 }
 
 /* ============================================
-   BULK ADD MODAL
+   MODAL - Classic Mac dialog
    ============================================ */
 
 .modal-overlay {
@@ -663,139 +796,194 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 1rem;
 }
 
 .modal {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-xl);
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  box-shadow: 6px 6px 0 var(--mac-black);
   width: 100%;
-  max-width: 500px;
-  overflow: hidden;
+  max-width: 400px;
+  margin: 20px;
 }
 
 .modal-small {
-  max-width: 400px;
+  max-width: 350px;
 }
 
 .modal-header {
+  background: var(--mac-platinum);
+  padding: 8px 12px;
+  border-bottom: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow) var(--mac-shadow) var(--mac-highlight);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.modal-header::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 20px;
+  right: 40px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--mac-stripe-1) 0px,
+    var(--mac-stripe-1) 1px,
+    var(--mac-stripe-2) 1px,
+    var(--mac-stripe-2) 2px,
+    var(--mac-stripe-1) 2px,
+    var(--mac-stripe-1) 3px,
+    var(--mac-stripe-2) 3px,
+    var(--mac-stripe-2) 4px
+  );
 }
 
 .modal-header h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-family: var(--font-chicago);
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--mac-black);
+  background: var(--mac-platinum);
+  padding: 0 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .modal-close {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
+  width: 13px;
+  height: 13px;
+  background: var(--mac-platinum);
+  border: 1px solid var(--mac-black);
   cursor: pointer;
-  padding: 0.25rem;
-  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
 }
 
-.modal-close:hover {
-  color: var(--text-primary);
+.modal-close::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid var(--mac-shadow);
+}
+
+.modal-close svg {
+  display: none;
 }
 
 .modal-body {
-  padding: 1.5rem;
+  padding: 16px;
+  background: var(--mac-platinum);
 }
 
 .modal-hint {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
-  line-height: 1.5;
+  font-family: var(--font-geneva);
+  font-size: 11px;
+  color: var(--mac-black);
+  margin-bottom: 12px;
+  line-height: 1.4;
 }
 
 .modal-warning {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
+  font-family: var(--font-geneva);
+  font-size: 11px;
+  color: var(--mac-black);
+  line-height: 1.4;
 }
 
 .bulk-textarea {
   width: 100%;
-  padding: 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+  padding: 8px;
+  font-family: var(--font-monaco);
+  font-size: 11px;
+  background: var(--mac-white);
+  border: 2px solid;
+  border-color: var(--mac-shadow) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow);
+  color: var(--mac-black);
   resize: vertical;
-  min-height: 150px;
-  transition: all 0.2s ease;
-}
-
-.bulk-textarea::placeholder {
-  color: var(--text-muted);
+  min-height: 120px;
+  outline: none;
 }
 
 .bulk-textarea:focus {
-  outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  outline: 2px solid var(--mac-black);
+  outline-offset: 0;
 }
 
 .modal-info {
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  margin-top: 10px;
+  font-family: var(--font-geneva);
+  font-size: 10px;
+  color: var(--mac-shadow);
 }
 
 .modal-tab-name {
-  color: var(--accent-primary);
-  font-weight: 600;
+  font-weight: bold;
+  color: var(--mac-black);
   text-transform: capitalize;
 }
 
 .modal-footer {
   display: flex;
-  gap: 0.75rem;
-  padding: 1.25rem 1.5rem;
-  border-top: 1px solid var(--border-color);
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--mac-shadow);
   justify-content: flex-end;
+  background: var(--mac-platinum);
 }
 
 .modal-btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-family: var(--font-chicago);
+  font-size: 12px;
+  padding: 6px 20px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: none;
 }
 
 .modal-btn.cancel {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
+  background: var(--mac-platinum);
+  border: 2px solid;
+  border-color: var(--mac-highlight) var(--mac-shadow-dark) var(--mac-shadow-dark) var(--mac-highlight);
+  color: var(--mac-black);
 }
 
 .modal-btn.cancel:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
+  background: var(--mac-platinum-dark);
 }
 
+.modal-btn.cancel:active {
+  border-color: var(--mac-shadow-dark) var(--mac-highlight) var(--mac-highlight) var(--mac-shadow-dark);
+}
+
+/* Default/Primary button - Classic Mac style with extra border */
 .modal-btn.confirm {
-  background: var(--accent-gradient);
-  border: none;
-  color: var(--bg-primary);
+  background: var(--mac-platinum);
+  border: 3px solid var(--mac-black);
+  border-radius: 6px;
+  color: var(--mac-black);
+  font-weight: bold;
+  box-shadow: inset 2px 2px 0 var(--mac-highlight), inset -2px -2px 0 var(--mac-shadow);
+}
+
+.modal-btn.confirm:hover {
+  background: var(--mac-platinum-dark);
+}
+
+.modal-btn.confirm:active {
+  box-shadow: inset 2px 2px 0 var(--mac-shadow), inset -2px -2px 0 var(--mac-highlight);
 }
 
 .modal-btn.confirm:disabled {
@@ -803,19 +991,17 @@ body {
   cursor: not-allowed;
 }
 
-.modal-btn.confirm:not(:disabled):hover {
-  box-shadow: var(--shadow-glow);
-}
-
 .modal-btn.danger {
-  background: var(--error);
-  border: none;
-  color: white;
+  background: var(--mac-platinum);
+  border: 3px solid var(--mac-black);
+  border-radius: 6px;
+  color: var(--mac-black);
+  font-weight: bold;
 }
 
 .modal-btn.danger:hover {
-  background: #dc2626;
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  background: var(--mac-black);
+  color: var(--mac-white);
 }
 
 /* ============================================
@@ -823,48 +1009,53 @@ body {
    ============================================ */
 
 @media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
   .header-content {
     flex-direction: column;
-    gap: 1rem;
+    gap: 8px;
     align-items: stretch;
   }
-  
+
   .logo {
     justify-content: center;
   }
-  
+
   .header-actions {
     justify-content: center;
   }
-  
+
   .stats-bar {
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 8px;
   }
-  
+
   .controls {
     flex-direction: column;
   }
-  
+
   .add-form {
     width: 100%;
   }
-  
+
   .add-input {
     flex: 1;
     width: auto;
   }
-  
+
   .bulk-actions {
     flex-wrap: wrap;
   }
-  
+
   .toast-container {
-    left: 1rem;
-    right: 1rem;
-    bottom: 1rem;
+    left: 10px;
+    right: 10px;
+    transform: translate(0, -50%);
+    width: auto;
   }
-  
+
   .toast {
     min-width: auto;
   }
@@ -872,23 +1063,23 @@ body {
 
 @media (max-width: 480px) {
   .main {
-    padding: 1.5rem 1rem;
+    padding: 8px;
   }
-  
+
   .tab {
-    padding: 0.75rem 0.5rem;
-    font-size: 0.8rem;
+    padding: 6px 8px;
+    font-size: 11px;
   }
-  
-  .tab span:not(.tab-count) {
+
+  .tab svg {
     display: none;
   }
-  
+
   .username-card {
-    padding: 0.875rem 1rem;
+    padding: 6px 8px;
   }
-  
+
   .username-handle {
-    font-size: 0.875rem;
+    font-size: 11px;
   }
 }
